@@ -25,6 +25,11 @@ pipeline {
             steps {
                 script {
                    echo 'deploying docker image...'
+                   sh '''
+  echo "key set: ${AWS_ACCESS_KEY_ID:+yes}  secret set: ${AWS_SECRET_ACCESS_KEY:+yes}  token set: ${AWS_SESSION_TOKEN:+yes}"
+  which aws-iam-authenticator && aws-iam-authenticator version
+  aws-iam-authenticator token -i demo-cluster | head -c 100
+'''
                    sh 'kubectl create deployment nginx-deployment --image=nginx'
                 }
             }
